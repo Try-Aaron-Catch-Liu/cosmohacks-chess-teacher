@@ -4,7 +4,6 @@ import chess
 from PySide6.QtCore import QByteArray, QMimeData, QPoint, QSize, Qt, Signal
 from PySide6.QtGui import QColor, QDrag, QFont, QIcon, QPainter, QPixmap
 from PySide6.QtWidgets import (
-    QCheckBox,
     QFrame,
     QGridLayout,
     QHBoxLayout,
@@ -182,7 +181,6 @@ class SetupPanel(QWidget):
     clear_requested = Signal()
     default_requested = Signal()
     apply_requested = Signal()
-    allow_illegal_toggled = Signal(bool)
 
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
@@ -231,14 +229,6 @@ class SetupPanel(QWidget):
         row.addWidget(btn_clear)
         row.addWidget(btn_default)
         layout.addLayout(row)
-
-        self.chk_allow_illegal = QCheckBox("Allow non-standard positions")
-        self.chk_allow_illegal.setStyleSheet("color: #6b7280; padding-top: 4px;")
-
-        self.chk_allow_illegal.setCursor(Qt.CursorShape.PointingHandCursor)
-
-        self.chk_allow_illegal.toggled.connect(self.allow_illegal_toggled.emit)
-        layout.addWidget(self.chk_allow_illegal)
 
         self.error_label = QLabel("")
         self.error_label.setWordWrap(True)

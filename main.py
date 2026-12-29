@@ -136,7 +136,6 @@ class ChessTeacherWindow(QMainWindow):
         self.tree = MoveTree(chess.STARTING_FEN)
         self.board = self.tree.board_at(0)
         self.mode = "menu"
-        self.allow_illegal_setup = False
 
         central = QWidget()
         root_layout = QHBoxLayout(central)
@@ -211,7 +210,6 @@ class ChessTeacherWindow(QMainWindow):
         s.clear_requested.connect(self._clear_setup)
         s.default_requested.connect(self._default_setup)
         s.apply_requested.connect(self._apply_setup)
-        s.allow_illegal_toggled.connect(self._toggle_allow_illegal)
 
         a = self.side_panels.analysis
         a.back_to_menu.connect(self._enter_menu)
@@ -294,10 +292,6 @@ class ChessTeacherWindow(QMainWindow):
         self.side_panels.analysis.sync(self.board, self.tree)
         self.side_panels.setCurrentIndex(2)
         self._set_status("Analysis started")
-
-    def _toggle_allow_illegal(self, allowed: bool) -> None:
-        self.allow_illegal_setup = allowed
-        self._on_setup_changed()
 
     def _validate_setup(self) -> str | None:
         w_kings = len(self.board.pieces(chess.KING, chess.WHITE))
